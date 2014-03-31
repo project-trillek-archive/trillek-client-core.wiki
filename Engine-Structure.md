@@ -1,0 +1,3 @@
+The engine will be structured in a way that is very unusual. It is meant to be a next generation design, and, as such, will be non-trivial to get started with.
+
+A very rough relationship structure can be found [Engine Relationship Diagram](http://www.gliffy.com/go/publish/5543036) and a more descriptive document about it can be found [Engine Relationship Diagram Documentation](https://docs.google.com/document/d/11TYc0K5TNULspr6Q0sybLzi-Yfa-az3Th9Ga_G_shxA/edit?usp=sharing). The documentation is editable by anyone, however change tracking is enabled which allows approving and rejecting changes.
