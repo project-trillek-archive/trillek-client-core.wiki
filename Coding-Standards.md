@@ -40,7 +40,7 @@ default:
      *\return The test results
      *\sa Test(), ~Test(), testMeToo() and publicVar()
      */
-    int testMe(int a,const char *s);
+    int TestMe(int a,const char *s);
 ```
 or ?
 ```
@@ -50,5 +50,5 @@ or ?
       \param c1 the first argument.
       \param c2 the second argument.
     */
-    virtual void testMeToo(char c1,char c2) = 0;
+    virtual void TestMeToo(char c1,char c2) = 0;
 ```
