@@ -2,7 +2,7 @@ Root namespace: `trillek`
 
 * Indentation: 4 spaces
 * Bracket Location:
-`
+```
     if (x < 0) {
         puts("Negative");
         negative(x);
@@ -11,9 +11,9 @@ Root namespace: `trillek`
         puts("Non-negative");
         nonnegative(x);
     }
-`
+```
 * Switch:
-'
+```
 switch (suffix) {
 case 'G':
 case 'g':
@@ -25,8 +25,8 @@ case 'M':
 default:
     break;
 }
-'
+```
 * Naming:
-** Classes: Capital
-** Variables: camelCase meaningful and not terribly verbose
-** Functions: CapitalCamelCase and _ to separate phrases
+  * Classes: Capital
+  * Variables: camelCase meaningful and not terribly verbose
+  * Functions: CapitalCamelCase and _ to separate phrases
