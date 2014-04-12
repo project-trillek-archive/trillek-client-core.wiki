@@ -30,3 +30,25 @@ default:
   * Classes: Capital
   * Variables: camelCase meaningful and not terribly verbose
   * Functions: CapitalCamelCase and _ to separate phrases
+
+* Comments :
+```
+    /// A normal member taking two arguments and returning an integer value.
+    /**
+     *\param a an integer argument.
+     *\param s a constant character pointer.
+     *\return The test results
+     *\sa Test(), ~Test(), testMeToo() and publicVar()
+     */
+    int testMe(int a,const char *s);
+```
+or ?
+```
+    //! A pure virtual member.
+    /*!
+      \sa testMe()
+      \param c1 the first argument.
+      \param c2 the second argument.
+    */
+    virtual void testMeToo(char c1,char c2) = 0;
+```
