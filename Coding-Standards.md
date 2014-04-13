@@ -46,9 +46,9 @@ or ?
 ```
     //! A pure virtual member.
     /*!
-      \sa testMe()
-      \param c1 the first argument.
-      \param c2 the second argument.
-    */
+     *\sa testMe()
+     *\param c1 the first argument.
+     *\param c2 the second argument.
+     */
     virtual void TestMeToo(char c1,char c2) = 0;
 ```
