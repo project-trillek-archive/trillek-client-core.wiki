@@ -52,3 +52,4 @@ or ?
      */
     virtual void TestMeToo(char c1,char c2) = 0;
 ```
+* Whenever you need pointers, use `std::unique_ptr` in most cases, `std::shared_ptr` only when necessary and raw pointers only when it is required.
