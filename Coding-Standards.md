@@ -53,3 +53,25 @@ or ?
     virtual void TestMeToo(char c1,char c2) = 0;
 ```
 * Whenever you need pointers, use `std::unique_ptr` in most cases, `std::shared_ptr` only when necessary and raw pointers only when it is required.
+
+### Specialized templated member functions
+
+Templatizing a member function is common, but specializing it for fixed parameter values and using the specialized functions needs some tricks. Here an example using a templated function Myclass::MyFunction():
+
++ Put the template declaration and optional default implementation in the class in the header file `MyClass.h`:
+```
+class Myclass {
+    template<class T> void Myfunction();
+}
+```
++ Put the specialized functions in `MyClassTemplates.cpp`:
+```
+    template<> void MyClass::MyFunction<MyType1>() {...}
+    template<> void MyClass::MyFunction<MyType1>() {...}
+```
++ Put the `extern` declaration in `MyClassTemplates.h`:
+```
+    extern template void MyClass::MyFunction<MyType1>();
+    extern template void MyClass::MyFunction<MyType2>();
+```
++ Include `MyClassTemplates.h` wherever the specialized functions are used, but **do not include it in `MyClassTemplates.cpp`** as you would normally do.
