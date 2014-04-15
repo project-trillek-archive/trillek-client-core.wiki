@@ -66,12 +66,14 @@ class Myclass {
 ```
 + Put the specialized functions in `MyClassTemplates.cpp`:
 ```
-    template<> void MyClass::MyFunction<MyType1>() {...}
-    template<> void MyClass::MyFunction<MyType1>() {...}
+#include "Myclass.h"
+template<> void MyClass::MyFunction<MyType1>() {...}
+template<> void MyClass::MyFunction<MyType1>() {...}
 ```
 + Put the `extern` declaration in `MyClassTemplates.h`:
 ```
-    extern template void MyClass::MyFunction<MyType1>();
-    extern template void MyClass::MyFunction<MyType2>();
+#include "Myclass.h"
+extern template void MyClass::MyFunction<MyType1>();
+extern template void MyClass::MyFunction<MyType2>();
 ```
-+ Include `MyClassTemplates.h` and `MyClass.h` wherever the specialized functions are used, but **do not include it in `MyClassTemplates.cpp`** as you would normally do.
++ Include `MyClassTemplates.h` wherever the specialized functions are used, but **do not include it in `MyClassTemplates.cpp`** as you would normally do.
