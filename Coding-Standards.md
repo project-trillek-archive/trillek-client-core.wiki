@@ -56,23 +56,23 @@ or ?
 
 ### Specialized templated member functions
 
-Templatizing a member function is common, but specializing it for fixed parameter values and using the specialized functions needs some tricks. Here an example using a templated function Myclass::MyFunction():
+Templatizing a member function is common, but specializing it for fixed parameter values and using the specialized functions needs some tricks. Here an example using a templated function MyClass::MyFunction():
 
 + Put the template declaration and optional default implementation in the class in the header file `MyClass.h`:
 ```
-class Myclass {
+class MyClass {
     template<class T> void Myfunction();
 }
 ```
 + Put the specialized functions in `MyClassTemplates.cpp`:
 ```
-#include "Myclass.h"
+#include "MyClass.h"
 template<> void MyClass::MyFunction<MyType1>() {...}
-template<> void MyClass::MyFunction<MyType1>() {...}
+template<> void MyClass::MyFunction<MyType2>() {...}
 ```
 + Put the `extern` declaration in `MyClassTemplates.h`:
 ```
-#include "Myclass.h"
+#include "MyClass.h"
 extern template void MyClass::MyFunction<MyType1>();
 extern template void MyClass::MyFunction<MyType2>();
 ```
