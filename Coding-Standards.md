@@ -1,6 +1,9 @@
 Root namespace: `trillek`
 
+### Indentation
+
 * Indentation: 4 spaces
+* Avoid that the length of a line be more that 80 characters.
 * Bracket Location:
 ```
     if (x < 0) {
@@ -26,35 +29,81 @@ default:
     break;
 }
 ```
-* Naming:
+* Namespaces :
+```
+namespace Galaxy { namespace Jupiter {
+    class Foo {
+
+    };
+}}
+
+```
+
+### Naming
   * Classes: Capital
   * Variables: camelCase meaningful and not terribly verbose
   * Functions: CapitalCamelCase and _ to separate phrases
 
-* Comments :
+### Comments
+We are going to use Doxygen, so we follow his style of comments
+ * Functions & methods :
 ```
-    /// A normal member taking two arguments and returning an integer value.
-    /**
-     *\param a an integer argument.
-     *\param s a constant character pointer.
-     *\return The test results
-     *\sa Test(), ~Test(), testMeToo() and publicVar()
-     */
-    int TestMe(int a,const char *s);
+/**
+ * \brief Returns a resource with the specified name.
+ *
+ * Bla bla bla bla bla bla bla ... (Optional detailed description)
+ * \param[in] const std::vector<Property> &properties The creation properties for the resource.
+ * \return bool True if initialization finished with no errors.
+ */
 ```
-or ?
+or
 ```
-    //! A pure virtual member.
-    /*!
-     *\sa testMe()
-     *\param c1 the first argument.
-     *\param c2 the second argument.
-     */
-    virtual void TestMeToo(char c1,char c2) = 0;
+/** \brief Remove and get a reference of an element
+ * 
+ * Bla bla bla bla bla bla bla ... (Optional detailed description)
+ * \param key const K& the key of the element
+ * \param element T& a non-const reference that will contain the element
+ * \return bool true if removed, false otherwise
+ */
 ```
-* Whenever you need pointers, use `std::unique_ptr` in most cases, `std::shared_ptr` only when necessary and raw pointers only when it is required.
+or
+```
+/// \brief Remove and get a reference of an element
+/**
+ * Bla bla bla bla bla bla bla ... (Optional detailed description)
+ * \param key const K& the key of the element
+ * \param element T& a non-const reference that will contain the element
+ * \return bool true if removed, false otherwise
+ */
+```
+* For class tributes, constants, static vars, and global variables (ouch!) :
+```
+static const double PI = 3.1416f; /// PI constant
 
-### Specialized templated member functions
+static const double PI2 = 2* PI;  /// 2*PI constant
+
+static bool UbberFlag;     /// Ubber important flag
+                           /// (Optional detailed description) Allows to know when we need to change the 
+                           /// polarity of the neutron beam in the dilithium chamber.
+```
+### Pointers
+Whenever you need pointers, use `std::unique_ptr` in most cases, `std::shared_ptr` only when necessary and raw pointers only when it is required.
+
+### Variables and Constants
+Avoid the usage of global variables. Also try to avoid the usage of preprocessor constants, instead use `static const` variables for constants as they are more safe because have type.
+
+### Header files
+We use `.h` extension and we are using `#ifndef` guards to protect him. Also, we recommend putting a header comment block like this, just after the guards and before any `#include`:
+```
+/**
+* \brief Module that handles the neutrons in the dilithium chamber
+* \file Neutrons.h
+* \copyright License
+*
+*/
+```
+
+### Specialized template member functions
 
 Templatizing a member function is common, but specializing it for fixed parameter values and using the specialized functions needs some tricks. Here an example using a templated function MyClass::MyFunction():
 
