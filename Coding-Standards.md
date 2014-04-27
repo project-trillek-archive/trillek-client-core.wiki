@@ -93,7 +93,7 @@ Whenever you need pointers, use `std::unique_ptr` in most cases, `std::shared_pt
 Avoid the usage of global variables. Also try to avoid the usage of preprocessor constants, instead use `static const` variables for constants as they are more safe because have type.
 
 ### Header files
-We use `.h` extension and we are using `#ifndef` guards to protect him. Also, we recommend putting a header comment block like this, just after the guards and before any `#include`:
+We use `.hpp` extension and we are using `#ifndef` guards to protect him. Also, we recommend putting a header comment block like this, just after the guards and before any `#include`:
 ```
 /**
 * \brief Module that handles the neutrons in the dilithium chamber
