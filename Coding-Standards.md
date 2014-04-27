@@ -104,6 +104,12 @@ We use `.hpp` extension and we are using `#ifndef` guards to protect him. Also, 
 */
 ```
 
+### Source files
+We use `.cpp` extension.
+
+### Included files
+For included files that only contains data ( [Carmack's trick](http://stackoverflow.com/a/1662202/770931)), we recommend using extension `.inc` and add a header comment explaining what data contains these file.
+
 ### Specialized template member functions
 
 Templatizing a member function is common, but specializing it for fixed parameter values and using the specialized functions needs some tricks. Here an example using a templated function MyClass::MyFunction():
