@@ -4,6 +4,7 @@ Root namespace: `trillek`
 
 * Indentation: 4 spaces
 * Avoid that the length of a line be more that 80 characters.
+* Lines with more length that 120 characters are forbidden.
 * Bracket Location:
 ```
     if (x < 0) {
