@@ -32,21 +32,29 @@ default:
 ```
 * Namespaces :
 ```
-namespace Galaxy { namespace Jupiter {
-    class Foo {
+namespace Galaxy {
+namespace Jupiter {
+    static const int IM_IMPORTANT = 32;
 
+    class Foo {
+    ...
     };
-}}
+    ...
+
+} // End of namespace Jupiter
+} // End of namespace Galaxy
 
 ```
 
 ### Naming
+***NOTE***: This points are yet in discussion
   * Classes: Capital
   * Variables: camelCase meaningful and not terribly verbose
   * Functions: CapitalCamelCase and _ to separate phrases
+  * Constants: Capital and _ to separate words like : PI or DESTRUCTION_RATIO
 
 ### Comments
-We are going to use Doxygen, so we follow his style of comments
+We are going to use Doxygen, so we follow his style of comments. The most important is a short descriptive text of the class/struct/attribute. Entries for parameters or detailed description are recommendable, in special if is doing something complex.
  * Functions & methods :
 ```
 /**
@@ -92,6 +100,8 @@ Whenever you need pointers, use `std::unique_ptr` in most cases, `std::shared_pt
 
 ### Variables and Constants
 Avoid the usage of global variables. Also try to avoid the usage of preprocessor constants, instead use `static const` variables for constants as they are more safe because have type.
+
+When you define a pointer or a reference, try to keep the * or & next to the type and not the name. 
 
 ### Header files
 We use `.hpp` extension and we are using `#ifndef` guards to protect him. Also, we recommend putting a header comment block like this, just after the guards and before any `#include`:
