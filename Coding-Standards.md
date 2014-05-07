@@ -34,12 +34,18 @@ default:
 ```
 namespace Galaxy {
 namespace Jupiter {
-    static const int IM_IMPORTANT = 32;
 
-    class Foo {
+static const int IM_IMPORTANT = 32;
+
+class Foo {
+public:
+    int x;
     ...
-    };
+private:
+    int i;
     ...
+};
+...
 
 } // End of namespace Jupiter
 } // End of namespace Galaxy
