@@ -130,7 +130,7 @@ For included files that only contains data ( [Carmack's trick](http://stackoverf
 
 Templatizing a member function is common, but specializing it for fixed parameter values and using the specialized functions needs some tricks. Here an example using a templated function MyClass::MyFunction():
 
-+ Put the template declaration and optional default implementation in the class in the header file `MyClass.h`:
++ Put the template declaration and optional default implementation in the class in the header file `MyClass.hpp`:
 ```
 class MyClass {
     template<class T> void Myfunction();
@@ -138,14 +138,14 @@ class MyClass {
 ```
 + Put the specialized functions in `MyClassTemplates.cpp`:
 ```
-#include "MyClass.h"
+#include "MyClass.hpp"
 template<> void MyClass::MyFunction<MyType1>() {...}
 template<> void MyClass::MyFunction<MyType2>() {...}
 ```
 + Put the `extern` declaration in `MyClassTemplates.h`:
 ```
-#include "MyClass.h"
+#include "MyClass.hpp"
 extern template void MyClass::MyFunction<MyType1>();
 extern template void MyClass::MyFunction<MyType2>();
 ```
-+ Include `MyClassTemplates.h` wherever the specialized functions are used, but **do not include it in `MyClassTemplates.cpp`** as you would normally do.
++ Include `MyClassTemplates.hpp` wherever the specialized functions are used, but **do not include it in `MyClassTemplates.cpp`** as you would normally do.
