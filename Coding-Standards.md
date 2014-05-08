@@ -3,8 +3,8 @@ Root namespace: `trillek`
 ### Indentation
 
 * Indentation: 4 spaces
-* Avoid that the length of a line be more that 80 characters.
-* Lines with more length that 120 characters are forbidden.
+* Avoid exceeding a line length of more than 80 characters.
+* Lines longer than 120 characters are forbidden.
 * Bracket Location:
 ```
     if (x < 0) {
@@ -32,8 +32,9 @@ default:
 ```
 * Namespaces :
 ```
-namespace Galaxy {
-namespace Jupiter {
+namespace trillek {
+namespace galaxy {
+namespace jupiter {
 
 static const int IM_IMPORTANT = 32;
 
@@ -47,20 +48,20 @@ private:
 };
 ...
 
-} // End of namespace Jupiter
-} // End of namespace Galaxy
-
+} // End of namespace jupiter
+} // End of namespace galaxy
+} // End of namespace trillek
 ```
 
 ### Naming
-***NOTE***: This points are yet in discussion
+***NOTE***: These points are still in discussion and subject to change
   * Classes: Capital
   * Variables: camelCase meaningful and not terribly verbose
-  * Functions: CapitalCamelCase and _ to separate phrases
+  * Functions: UpperCamelCase and _ to separate phrases
   * Constants: Capital and _ to separate words like : PI or DESTRUCTION_RATIO
 
 ### Comments
-We are going to use Doxygen, so we follow his style of comments. The most important is a short descriptive text of the class/struct/attribute. Entries for parameters or detailed description are recommendable, in special if is doing something complex.
+We are going to use Doxygen, so we follow that style of comments. The most important is a short descriptive text of the class/struct/attribute. Entries for parameters or a detailed description are recommended, especially when doing something complex.
  * Functions & methods :
 ```
 /**
@@ -91,44 +92,44 @@ or
  * \return bool true if removed, false otherwise
  */
 ```
-* For class tributes, constants, static vars, and global variables (ouch!) :
+* For class attributes, constants, static vars, and global variables (ouch!) :
 ```
-static const double PI = 3.1416f; /// PI constant
+static const double PI = 3.14159265358979324; /// PI constant
 
-static const double PI2 = 2* PI;  /// 2*PI constant
+static const double TAU = 2 * PI;  /// 2*PI constant
 
-static bool UbberFlag;     /// Ubber important flag
-                           /// (Optional detailed description) Allows to know when we need to change the 
+static bool UberFlag;     /// Uber important flag
+                           /// (Optional detailed description) Indicates when we need to change the 
                            /// polarity of the neutron beam in the dilithium chamber.
 ```
 ### Pointers
 Whenever you need pointers, use `std::unique_ptr` in most cases, `std::shared_ptr` only when necessary and raw pointers only when it is required.
 
 ### Variables and Constants
-Avoid the usage of global variables. Also try to avoid the usage of preprocessor constants, instead use `static const` variables for constants as they are more safe because have type.
+Avoid the usage of global variables. Also try to avoid the usage of preprocessor constants, instead use `static const` variables for constants as they have both type and scope, making them safer to use.
 
-When you define a pointer or a reference, try to keep the * or & next to the type and not the name. 
+When you define a pointer or a reference, try to keep the * or & or && next to the type and not the name. 
 
 ### Header files
-We use `.hpp` extension and we are using `#ifndef` guards to protect him. Also, we recommend putting a header comment block like this, just after the guards and before any `#include`:
+We use the `.hpp` extension and use `#ifndef` guards to protect headers. Also, we recommend putting a header comment block like this, just after the guards and before any `#include`:
 ```
 /**
 * \brief Module that handles the neutrons in the dilithium chamber
-* \file Neutrons.h
+* \file Neutrons.hpp
 * \copyright License
 *
 */
 ```
 
 ### Source files
-We use `.cpp` extension.
+All source uses the `.cpp` extension.
 
 ### Included files
-For included files that only contains data ( [Carmack's trick](http://stackoverflow.com/a/1662202/770931)), we recommend using extension `.inc` and add a header comment explaining what data contains these file.
+For included files that contains constants/data tables ([Carmack's trick](http://stackoverflow.com/a/1662202/770931)), we recommend using extension `.inc` and add a comment explaining the contents of the included file.
 
 ### Specialized template member functions
 
-Templatizing a member function is common, but specializing it for fixed parameter values and using the specialized functions needs some tricks. Here an example using a templated function MyClass::MyFunction():
+Templatizing a member function is common, but specializing it for fixed parameter values and using the specialized functions requires some tricks. Here is an example using a templated function MyClass::MyFunction():
 
 + Put the template declaration and optional default implementation in the class in the header file `MyClass.hpp`:
 ```
@@ -142,7 +143,7 @@ class MyClass {
 template<> void MyClass::MyFunction<MyType1>() {...}
 template<> void MyClass::MyFunction<MyType2>() {...}
 ```
-+ Put the `extern` declaration in `MyClassTemplates.h`:
++ Put the `extern` declaration in `MyClassTemplates.hpp`:
 ```
 #include "MyClass.hpp"
 extern template void MyClass::MyFunction<MyType1>();
