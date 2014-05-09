@@ -60,8 +60,8 @@ Give as descriptive a name as possible, within reason. Do not worry about saving
 int price_count_reader;    // No abbreviation.
 int num_errors;            // "num" is a widespread convention.
 int num_dns_connections;   // Most people know what "DNS" stands for.
+int i,j,k,n,x,y,z;         // Typical loop counter variables. Try to no abuse of it 
 
-int n;                     // Meaningless.
 int nerr;                  // Ambiguous abbreviation.
 int n_comp_conns;          // Ambiguous abbreviation.
 int wgc_connections;       // Only your group knows what this stands for.
