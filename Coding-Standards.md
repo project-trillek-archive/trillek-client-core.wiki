@@ -78,13 +78,10 @@ struct UrlTableProperties { ...
 
 // typedefs
 typedef hash_map<UrlTableProperties *, string> PropertiesMap;
+typedef uint8_t  Byte;
 
 // enums
 enum UrlTableErrors {
-```
-  * Typedefs for simple types (like int or float) : lowercase follow by _t . Example : 
-```
-typedef uint8_t  byte_t;
 ```
   * Variables: lowercase and _ : 
 ```
