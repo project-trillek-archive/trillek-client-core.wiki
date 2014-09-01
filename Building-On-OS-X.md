@@ -15,8 +15,7 @@ The current Macports version of Bullet does not include all of the libraries Tri
 
 	svn checkout http://bullet.googlecode.com/svn/trunk/ bullet-read-only
 	cd bullet-read-only
-	cmake . -G "Unix Makefiles" -DCMAKE_OSX_ARCHITECTURES='i386;x86_64' -DBUILD_DEMOS=OFF \
-        -DUSE_DOUBLE_PRECISION=ON
+	cmake . -G "Unix Makefiles" -DCMAKE_OSX_ARCHITECTURES='i386;x86_64' -DBUILD_DEMOS=OFF -DUSE_DOUBLE_PRECISION=ON
 	make -j10 && sudo make install 
 
 ALURE is not available in MacPorts and must be downloaded from the [ALURE website](http://kcat.strangesoft.net/alure.html).  Follow the instructions under the **Source Install** section.
