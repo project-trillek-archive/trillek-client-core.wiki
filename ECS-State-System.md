@@ -8,12 +8,12 @@ For example, the AnimationController inherits from ECSStateSystem because each i
  * namespace trillek {
  *
  * using graphics::AnimationState;
- * using graphics::AnimationSystem;
- * std::map<id_t, std::shared_ptr<AnimationState>> AnimationSystem::states; // Mapping of entity ID to animation state.
- * std::shared_ptr<AnimationState> AnimationSystem::default_state = std::make_shared<AnimationState>();
+ * template<>
+ * std::map<id_t, std::shared_ptr<AnimationState>> ECSStateSystem<AnimationState>::states = { }; // Mapping of entity ID to animation state.
+ * template<>
+ * std::shared_ptr<AnimationState> ECSStateSystem<AnimationState>::default_state = std::make_shared<AnimationState>();
  *
  * } // End of trillek
- *
  */
 ```
 
