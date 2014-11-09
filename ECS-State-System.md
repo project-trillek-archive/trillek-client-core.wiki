@@ -110,6 +110,16 @@ The component can be used in the code. Useful functions are declared in the _com
 
 The Bitmap returned by the `Bitmap()` function is a map of bits with 1 bit for each entity. '1' indicates that the entity has the component.
 
+##Container object
+
+System and Shared components use the `Container` object internally. `Get()` returns a `std::shared_ptr<Container>` to allow some manipulation.
+
+To get the component type pointer itself, you must call `component::GetSharedPtr(id)` that will return a smart pointer of the component type. There is also a static function `Container::GetSharedPtr<Type>(std::shared_ptr<Container>)` to convert a Container shared pointer to a typed shared pointer.
+
+`Insert()` and `Update()` can take a `std::shared_ptr<Container>` as argument.
+
+If you get a `std::shared_ptr<Container>` and store it in another component, or in the same component using a different entity id, you will create an additional reference on a unique component. **You will NOT create a copy, you just copy the pointer**. To copy a component by value, you must dereference it.
+
 ##Iteration on components
 
 The better way to iterate on components is to use the `OnTrue()` function. The signature is:
