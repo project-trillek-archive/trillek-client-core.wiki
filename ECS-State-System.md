@@ -112,11 +112,13 @@ The Bitmap returned by the `Bitmap()` function is a map of bits with 1 bit for e
 
 ##Container object
 
-System and Shared components use the `Container` object internally. `Get()` returns a `std::shared_ptr<Container>` to allow some manipulation.
+**You must not create some `std:::shared_ptr<AnyComponentType>` because you won't be able to store it**. Instead, you must now create and manage a `std::shared_ptr<Container>` or `std::shared_ptr<const Container>`.
+
+System and Shared components use the `component::Container` object internally. `GetContainer()` and `GetConstContainer()` returns a `std::shared_ptr<Container>` or `std::shared_ptr<const Container>` to allow some manipulation.
 
 To get the component type pointer itself, you must call `component::GetSharedPtr(id)` that will return a smart pointer of the component type. There is also a static function `Container::GetSharedPtr<Type>(std::shared_ptr<Container>)` to convert a Container shared pointer to a typed shared pointer.
 
-`Insert()` and `Update()` can take a `std::shared_ptr<Container>` as argument.
+`Insert()` and `Update()` can take a `std::shared_ptr<Container>` as argument. **To create a shared_ptr<Container> from a value, call `component::Create()` or `component::CreateConst()`.**
 
 If you get a `std::shared_ptr<Container>` and store it in another component, or in the same component using a different entity id, you will create an additional reference on a unique component. **You will NOT create a copy, you just copy the pointer**. To copy a component by value, you must dereference it.
 
