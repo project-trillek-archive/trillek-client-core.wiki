@@ -6,7 +6,7 @@ In this article we will create a component called Health that can store the heal
 
 #Creation
 
-The component must be created in [component.hpp](https://github.com/trillek-team/trillek-client-core/blob/develop/include/components/component.hpp).
+The component must be created in [component-enum.hpp](https://github.com/trillek-team/trillek-client-core/blob/develop/include/components/component-enum.hpp).
 
 We add 1 line in the Component enum class:
 
