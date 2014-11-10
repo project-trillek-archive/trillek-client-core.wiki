@@ -171,4 +171,4 @@ Some functions are provided to make some comparison or arithmetic operations wit
 
 ##Copy all components
 
-To make a copy of all components of a type, use GetRawContainer<Component::MyComponent>().
+To make a copy of all components of a type, use `GetRawContainer<Component::MyComponent>()`.
