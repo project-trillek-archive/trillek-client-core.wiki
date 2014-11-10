@@ -51,7 +51,7 @@ Currently only _**bool**_ and _**uint32_t**_ types are supported in SystemValue.
 
 ##Initialization function
 
-If the component must be initialized externally, we must implement a function to tell how it will be initialized. This is done in [component.cpp](https://github.com/catageek/trillek-client-core/blob/develop/src/components/component.cpp):
+If the component must be initialized externally, we must implement a function to tell how it will be initialized. This is done in [component.cpp](https://github.com/trillek-team/trillek-client-core/blob/develop/src/components/component.cpp):
 
     template<>
     uint32_t Initialize<Component::Health>(bool& result, const std::vector<Property> &properties) {
@@ -164,3 +164,11 @@ The result is a Bitmap object itself. This object can be used in OnTrue() to mak
 
     // Kill entities with health and whose health is 0 and are not immune
     Bitmap<Component::Health>() & ~Bitmap<Component::Immune>()
+
+##Comparison and arithmetic functions
+
+Some functions are provided to make some comparison or arithmetic operations with a constant or another component. Check in [component.hpp](https://github.com/trillek-team/trillek-client-core/blob/develop/include/components/component.hpp).
+
+##Copy all components
+
+To make a copy of all components of a type, use GetRawContainer<Component::MyComponent>().
