@@ -30,20 +30,25 @@ Once all the dependencies are installed, you can build Trillek.
 mkdir build/
 cd build/
 cmake ..
-make
+make Trillek_Client
 ```
 
 Assets
 ===
 
-Before running Trillek, you must move/copy the `assets` folder into the built product(s) directory.  This will be `build/bin` if you followed the above instructions.
+Before running Trillek, you must create a symbolic link back to the `common` submodule in the root directory.  This allows Trillek to locate its assets at runtime.  The symbolic link should be placed in `build/bin`.
+
+```sh
+cd bin
+ln -s ../../common ./
+```
 
 Running
 ===
 
 The binary(s) are written to `build/bin`.
 
-You must launch Trillek from a shell in the build directory.  Launching Trillek using the Finder will not set the working directory correctly.
+You must launch Trillek from a shell in the `build/bin` directory.  Launching Trillek using the Finder will not set the working directory correctly.
 
 Xcode
 ===
@@ -55,4 +60,4 @@ cd build/
 cmake .. -G Xcode
 ```
 
-You must change the current scheme to Trillek_Standalone by clicking on the scheme popup menu and selecting Trillek_Standalone.  You can also change the working directory used when Trillek is started by Xcode.  Select Edit Scheme from the scheme popup menu, switch to the Options tab, check the box next to Working Directory, and enter the path to the Trillek assets folder in the text field.
+You must change the current scheme to Trillek_Client by clicking on the scheme popup menu and selecting Trillek_Client.  The symbolic link to the `common` submodule must be placed in `build/bin/<CONFIGURATION>` where `<CONFIGURATION>` is defined by the current build scheme.
