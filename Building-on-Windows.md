@@ -9,7 +9,7 @@ How To Build The Engine (Windows instructions)
 7. Put into root of engine folder
 8. Click configure
 9. Set to the 32 bit Visual Studio 2013 (will NOT compile in 64 bit)
-10. Make sure to set both GLEW and GLEW_DEBUG to glew32sd.lib
+10. Make sure to set both GLEW and GLEW_DEBUG to glew32sd.lib (or set to true USE_STATIC_GLEW)
 11. Check static glew
 12. Click generate
 13. Open the resulting .sln (found in /build) in Visual Studio
