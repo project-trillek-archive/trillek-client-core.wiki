@@ -1,15 +1,19 @@
-```
+```JSON
 {
   "entities": [
     {
-      "name": "bob",
+      "name": "",
       "id": 1,
-      "renderable": {
-        "mesh": {
-          "name": "meshx",
-          "filename": "meshx.obj",
-          "dynamic": true
-        }
+      "component_type": {
+        "resource_type": {
+          "property1": "aaa",
+          "property2": 1,
+          "property3": true
+        },
+        "component_property": "value"
+      },
+      "component_type2": {
+        "component_property": 1
       },
       "transform": {
         "x": 0,
@@ -19,7 +23,7 @@
     }
   ],
   "resources": {
-    "mesh": [
+    "resource_type": [
       {
         "name": "meshx",
         "filename": "meshx.obj"
